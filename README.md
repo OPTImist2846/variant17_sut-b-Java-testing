@@ -111,3 +111,19 @@ mvn -Pregression test
 Для security testing використовуйте окремі vulnerable-копії, а не цей SUT.
 
 [Огляд варіанта](../README.md)
+
+
+## Лабораторні роботи (студентська частина)
+
+| ЛР | Тема | Запуск | Опис |
+|---|---|---|---|
+| 4 | Integration tests (локальна PostgreSQL) | `mvn -Pintegration test` | `RepositoryIntegrationTest`, `RentalServiceIntegrationTest` |
+| 5 | Testcontainers + WireMock | `mvn -Pcontainers test` | `RentalContainersIT` |
+| 6 | REST API tests | `mvn -Papi test` | [docs/LAB6-rest-api.md](docs/LAB6-rest-api.md) |
+| 7 | Performance (k6 + JMeter) | див. документ | [docs/LAB7-performance.md](docs/LAB7-performance.md) |
+| 8 | Regression, smoke, flaky tests | `mvn -Psmoke test`, `mvn -Pregression test` | [docs/LAB8-regression-flaky.md](docs/LAB8-regression-flaky.md) |
+| 9 | CI (GitHub Actions) | `.github/workflows/ci.yml` | [docs/LAB9-ci.md](docs/LAB9-ci.md) |
+
+Unit tests без БД: `mvn -Punit test`. Навмисно невдалий тест ЛР4 виключено тегом `intentional-failure`;
+увімкнути: `mvn -Pintegration test -Dexcluded.groups=`.
+Профілі `containers`, `api`, `regression`, `smoke` потребують Docker.
