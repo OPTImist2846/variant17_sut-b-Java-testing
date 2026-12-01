@@ -186,6 +186,7 @@ class RentalServiceIntegrationTest extends IntegrationTestSupport {
     }
 
     @Test
+    @org.junit.jupiter.api.Tag("intentional-failure")
     @DisplayName("Навмисно невдалий тест (контрольна вимога лабораторної)")
     void intentionallyFailing_controlRequirement() throws Exception {
         var item = saveEquipment("CAM-08", STANDARD_RATE, 5);
