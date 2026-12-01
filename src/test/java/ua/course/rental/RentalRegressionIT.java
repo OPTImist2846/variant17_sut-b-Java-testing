@@ -13,10 +13,12 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @Testcontainers
+@Tag("regression")
 @TestMethodOrder(MethodOrderer.Random.class)
 class RentalRegressionIT {
     @Container
@@ -26,7 +28,6 @@ class RentalRegressionIT {
     static EquipmentRepository equipment;
     static RentalRepository rentals;
     static RentalService service;
-    static long rentalId;
 
     @BeforeAll
     static void prepareDatabase() {
@@ -45,16 +46,18 @@ class RentalRegressionIT {
     }
 
     @Test
+    @Tag("smoke")
     @DisplayName("Оренда зберігається у БД")
     void createRental() throws Exception {
         var saved = service.rent(request(item()));
-        rentalId = saved.id();
         assertEquals(RentalStatus.Active, saved.status());
         assertEquals(saved, rentals.findById(saved.id()));
     }
     @Test
+    @Tag("smoke")
     @DisplayName("Повернення обладнання змінює статус")
     void returnRental() throws Exception {
+        long rentalId = service.rent(request(item())).id();
         var returned = service.returnRental(rentalId);
         assertEquals(RentalStatus.Returned, returned.status());
         assertEquals(0, returned.lateFee());
@@ -63,13 +66,13 @@ class RentalRegressionIT {
     @Test
     @DisplayName("Картка обладнання зберігає залишок")
     void equipmentStock() throws Exception {
-        var saved = equipment.create(new Equipment(0, "REGRESSION-EQUIPMENT", 10000, 5));
+        var saved = equipment.create(new Equipment(0, UUID.randomUUID().toString(), 10000, 5));
         assertEquals(5, equipment.findById(saved.id()).stock());
     }
     @Test
     @DisplayName("Картка обладнання зберігає добову ціну")
     void equipmentRate() throws Exception {
-        var saved = equipment.create(new Equipment(0, "REGRESSION-EQUIPMENT", 15000, 3));
+        var saved = equipment.create(new Equipment(0, UUID.randomUUID().toString(), 15000, 3));
         assertEquals(15000, equipment.findById(saved.id()).dailyRate());
     }
     @Test
@@ -91,7 +94,8 @@ class RentalRegressionIT {
                 try { return delayed.rent(request); }
                 catch (Exception exception) { throw new CompletionException(exception); }
             }, executor);
-            Thread.sleep(50);
+            var completed = operation.get(10, TimeUnit.SECONDS);
+            assertEquals(request.reference(), completed.reference());
             var saved = rentals.findRentals(item.id(), RentalStatus.Active);
             assertEquals(1, saved.size());
             assertEquals(request.reference(), saved.getFirst().reference());
@@ -106,8 +110,8 @@ class RentalRegressionIT {
         var references = List.of(prefix + "-A", prefix + "-B");
         var fixtureOrder = Boolean.getBoolean("regression.reverseFixture") ? references.reversed() : references;
         for (var reference : fixtureOrder) service.rent(new RentalRequest(reference, item.id(), 1, 2, false));
-        var actual = jdbc.queryForList("SELECT r.reference FROM rentals r JOIN rental_items i ON i.rental_id=r.id WHERE i.equipment_id=?", String.class, item.id());
-        assertEquals(references, actual);
+        var actual = rentals.findRentals(item.id(), RentalStatus.Active).stream().map(RentalOrder::reference).toList();
+        assertEquals(fixtureOrder, actual);
     }
     @Test
     @DisplayName("Оренда зберігає суму й позицію")
@@ -121,6 +125,7 @@ class RentalRegressionIT {
         assertEquals(10000, stored.item().dailyRate());
     }
     @Test
+    @Tag("smoke")
     @DisplayName("Нестача обладнання не створює оренду")
     void stockRejection() throws Exception {
         var item = item();
