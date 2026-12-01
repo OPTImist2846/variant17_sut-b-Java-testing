@@ -1,0 +1,208 @@
+{
+    "setup_data": {
+        "equipmentId": 5
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "POST /rentals → 201": {
+                "name": "POST /rentals → 201",
+                "path": "::POST /rentals → 201",
+                "id": "21d51142307c01e4771555a0ee422922",
+                "passes": 40131,
+                "fails": 0
+            },
+            "total = 20000": {
+                "fails": 0,
+                "name": "total = 20000",
+                "path": "::total = 20000",
+                "id": "e5a3a081b612fe36d2bfe769843e50fc",
+                "passes": 40131
+            },
+            "GET /rentals/{id} → 200": {
+                "name": "GET /rentals/{id} → 200",
+                "path": "::GET /rentals/{id} → 200",
+                "id": "3073fbd960eb32500f685e4ddc1769ab",
+                "passes": 40131,
+                "fails": 0
+            },
+            "reference збігається": {
+                "name": "reference збігається",
+                "path": "::reference збігається",
+                "id": "06c2261e34a9af6473654a359816a6dc",
+                "passes": 40131,
+                "fails": 0
+            },
+            "return → 200": {
+                "name": "return → 200",
+                "path": "::return → 200",
+                "id": "5cd921f85b532c9e8fe8603caf3828e3",
+                "passes": 40131,
+                "fails": 0
+            },
+            "status = Returned": {
+                "fails": 0,
+                "name": "status = Returned",
+                "path": "::status = Returned",
+                "id": "373d8617eebde88d4d9843175e76c593",
+                "passes": 40131
+            }
+        }
+    },
+    "metrics": {
+        "checks": {
+            "passes": 240786,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_waiting": {
+            "p(95)": 215.85421499999995,
+            "max": 931.9075,
+            "avg": 58.892357442231294,
+            "min": 0,
+            "med": 25.35655,
+            "p(90)": 159.24893
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_received": {
+            "count": 37933145,
+            "rate": 417802.4336186663
+        },
+        "http_req_blocked": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 9.1246,
+            "avg": 0.025231402727710704,
+            "min": 0,
+            "med": 0
+        },
+        "iteration_duration": {
+            "avg": 678.6264590690516,
+            "min": 507.4862,
+            "med": 594.7192,
+            "p(90)": 972.1737,
+            "p(95)": 1069.2913,
+            "max": 1857.1183
+        },
+        "iterations": {
+            "count": 40131,
+            "rate": 442.01000110986575
+        },
+        "http_req_duration{name:GET /rentals/{id}}": {
+            "avg": 53.57583866337726,
+            "min": 0,
+            "med": 21.332,
+            "p(90)": 149.3616,
+            "p(95)": 203.8023,
+            "max": 780.8642,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_req_duration{name:POST /rentals/{id}/return}": {
+            "p(90)": 162.1068,
+            "p(95)": 219.501,
+            "max": 834.6138,
+            "avg": 59.808384670204866,
+            "min": 1.4656,
+            "med": 26.1229,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 120394,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus_max": {
+            "value": 600,
+            "min": 600,
+            "max": 600
+        },
+        "http_req_duration{name:POST /rentals}": {
+            "avg": 63.941897468291124,
+            "min": 2.8944,
+            "med": 29.1569,
+            "p(90)": 167.2922,
+            "p(95)": 226.09994999999998,
+            "max": 932.4755,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_receiving": {
+            "avg": 0.1866031338771022,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0.6174,
+            "p(95)": 0.8841349999999991,
+            "max": 29.8106
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 59.10826625080978,
+            "min": 0,
+            "med": 25.5722,
+            "p(90)": 159.40641,
+            "p(95)": 216.05506499999964,
+            "max": 932.4755
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 9.1246,
+            "avg": 0.01615848215027327
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 21.0362,
+            "avg": 0.0293056747013971
+        },
+        "data_sent": {
+            "rate": 181489.85055613337,
+            "count": 16477838
+        },
+        "http_req_duration": {
+            "med": 25.5722,
+            "p(90)": 159.40641,
+            "p(95)": 216.05506499999964,
+            "max": 932.4755,
+            "avg": 59.10826625080978,
+            "min": 0,
+            "thresholds": {
+                "p(95)<500": false,
+                "avg<200": false
+            }
+        },
+        "http_reqs": {
+            "count": 120394,
+            "rate": 1326.0410175081902
+        },
+        "vus": {
+            "value": 599,
+            "min": 6,
+            "max": 599
+        }
+    }
+}

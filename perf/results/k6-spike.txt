@@ -1,0 +1,58 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=9.41ms
+    ✓ 'avg<200' avg=5.18ms
+
+      {name:GET /rentals/{id}}
+      ✓ 'p(95)<300' p(95)=3.57ms
+
+      {name:POST /rentals}
+      ✓ 'p(95)<500' p(95)=11.63ms
+
+      {name:POST /rentals/{id}/return}
+      ✓ 'p(95)<500' p(95)=8.09ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 96258   1590.540336/s
+    checks_succeeded...: 100.00% 96258 out of 96258
+    checks_failed......: 0.00%   0 out of 96258
+
+    ✓ POST /rentals → 201
+    ✓ total = 20000
+    ✓ GET /rentals/{id} → 200
+    ✓ reference збігається
+    ✓ return → 200
+    ✓ status = Returned
+
+    HTTP
+    http_req_duration......................: avg=5.18ms   min=0s       med=4.28ms  p(90)=7.91ms   p(95)=9.41ms   max=368.17ms
+      { expected_response:true }...........: avg=5.18ms   min=0s       med=4.28ms  p(90)=7.91ms   p(95)=9.41ms   max=368.17ms
+      { name:GET /rentals/{id} }...........: avg=2.39ms   min=0s       med=1.71ms  p(90)=2.67ms   p(95)=3.57ms   max=315.72ms
+      { name:POST /rentals }...............: avg=7.85ms   min=2.7ms    med=6.5ms   p(90)=9.45ms   p(95)=11.63ms  max=368.17ms
+      { name:POST /rentals/{id}/return }...: avg=5.31ms   min=1.44ms   med=4.2ms   p(90)=6.5ms    p(95)=8.09ms   max=294.02ms
+    http_req_failed........................: 0.00%  0 out of 48130
+    http_reqs..............................: 48130  795.286692/s
+
+    EXECUTION
+    iteration_duration.....................: avg=516.52ms min=507.63ms med=513.3ms p(90)=519.58ms p(95)=524.08ms max=1.03s   
+    iterations.............................: 16043  265.090056/s
+    vus....................................: 150    min=14         max=150
+    vus_max................................: 150    min=150        max=150
+
+    NETWORK
+    data_received..........................: 15 MB  250 kB/s
+    data_sent..............................: 6.6 MB 109 kB/s
+
+
+
