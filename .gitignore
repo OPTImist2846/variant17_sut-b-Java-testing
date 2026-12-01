@@ -1,3 +1,7 @@
 target/
 .env
 .idea/
+
+# ЛР7: сирі дані навантаження (звіти HTML лишаються в репозиторії)
+perf/results/*.jtl
+perf/results/*.log

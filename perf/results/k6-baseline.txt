@@ -1,0 +1,58 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=11.43ms
+    ✓ 'avg<200' avg=7.08ms
+
+      {name:GET /rentals/{id}}
+      ✓ 'p(95)<300' p(95)=4.69ms
+
+      {name:POST /rentals}
+      ✓ 'p(95)<500' p(95)=14.14ms
+
+      {name:POST /rentals/{id}/return}
+      ✓ 'p(95)<500' p(95)=7.01ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 336     11.109166/s
+    checks_succeeded...: 100.00% 336 out of 336
+    checks_failed......: 0.00%   0 out of 336
+
+    ✓ POST /rentals → 201
+    ✓ total = 20000
+    ✓ GET /rentals/{id} → 200
+    ✓ reference збігається
+    ✓ return → 200
+    ✓ status = Returned
+
+    HTTP
+    http_req_duration......................: avg=7.08ms   min=2.18ms   med=5.64ms   p(90)=10.4ms   p(95)=11.43ms  max=83.9ms 
+      { expected_response:true }...........: avg=7.08ms   min=2.18ms   med=5.64ms   p(90)=10.4ms   p(95)=11.43ms  max=83.9ms 
+      { name:GET /rentals/{id} }...........: avg=3.67ms   min=2.18ms   med=3.49ms   p(90)=4.36ms   p(95)=4.69ms   max=10.45ms
+      { name:POST /rentals }...............: avg=11.47ms  min=7.54ms   med=9.55ms   p(90)=12.22ms  p(95)=14.14ms  max=83.9ms 
+      { name:POST /rentals/{id}/return }...: avg=6.1ms    min=4.39ms   med=5.6ms    p(90)=6.66ms   p(95)=7.01ms   max=28.2ms 
+    http_req_failed........................: 0.00% 0 out of 169
+    http_reqs..............................: 169   5.587646/s
+
+    EXECUTION
+    iteration_duration.....................: avg=522.05ms min=515.71ms med=518.76ms p(90)=524.03ms p(95)=529.47ms max=624ms  
+    iterations.............................: 56    1.851528/s
+    vus....................................: 1     min=0        max=1
+    vus_max................................: 1     min=1        max=1
+
+    NETWORK
+    data_received..........................: 52 kB 1.7 kB/s
+    data_sent..............................: 23 kB 752 B/s
+
+
+

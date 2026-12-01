@@ -1,0 +1,208 @@
+{
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "POST /rentals → 201": {
+                "id": "21d51142307c01e4771555a0ee422922",
+                "passes": 2718,
+                "fails": 0,
+                "name": "POST /rentals → 201",
+                "path": "::POST /rentals → 201"
+            },
+            "total = 20000": {
+                "id": "e5a3a081b612fe36d2bfe769843e50fc",
+                "passes": 2718,
+                "fails": 0,
+                "name": "total = 20000",
+                "path": "::total = 20000"
+            },
+            "GET /rentals/{id} → 200": {
+                "name": "GET /rentals/{id} → 200",
+                "path": "::GET /rentals/{id} → 200",
+                "id": "3073fbd960eb32500f685e4ddc1769ab",
+                "passes": 2718,
+                "fails": 0
+            },
+            "reference збігається": {
+                "name": "reference збігається",
+                "path": "::reference збігається",
+                "id": "06c2261e34a9af6473654a359816a6dc",
+                "passes": 2718,
+                "fails": 0
+            },
+            "return → 200": {
+                "passes": 2718,
+                "fails": 0,
+                "name": "return → 200",
+                "path": "::return → 200",
+                "id": "5cd921f85b532c9e8fe8603caf3828e3"
+            },
+            "status = Returned": {
+                "name": "status = Returned",
+                "path": "::status = Returned",
+                "id": "373d8617eebde88d4d9843175e76c593",
+                "passes": 2718,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 8155,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 20,
+            "min": 0,
+            "max": 20
+        },
+        "http_req_receiving": {
+            "med": 0.4143,
+            "p(90)": 0.8624400000000003,
+            "p(95)": 0.9509599999999998,
+            "max": 3.0205,
+            "avg": 0.38197899448191497,
+            "min": 0
+        },
+        "data_sent": {
+            "rate": 13741.72487978925,
+            "count": 1106396
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "iterations": {
+            "count": 2718,
+            "rate": 33.758263969923235
+        },
+        "http_req_duration{name:GET /rentals/{id}}": {
+            "p(95)": 3.1137250000000005,
+            "max": 23.1146,
+            "avg": 2.1681120309050734,
+            "min": 0.5057,
+            "med": 2.0874,
+            "p(90)": 2.83299,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_req_connecting": {
+            "p(95)": 0,
+            "max": 1.5625,
+            "avg": 0.007725285101164931,
+            "min": 0,
+            "med": 0,
+            "p(90)": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 46.4392,
+            "avg": 4.303238859595362,
+            "min": 0.5057,
+            "med": 4.0558,
+            "p(90)": 6.812000000000001,
+            "p(95)": 7.523329999999999
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 1.5625,
+            "avg": 0.010258491722869403,
+            "min": 0
+        },
+        "checks": {
+            "passes": 16308,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "data_received": {
+            "count": 2536405,
+            "rate": 31502.807036288865
+        },
+        "iteration_duration": {
+            "p(90)": 516.15192,
+            "p(95)": 517.696915,
+            "max": 621.1377,
+            "avg": 513.4992868653426,
+            "min": 509.2953,
+            "med": 512.7635
+        },
+        "http_req_sending": {
+            "med": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "max": 2.9972,
+            "avg": 0.009466756591048434,
+            "min": 0
+        },
+        "http_reqs": {
+            "rate": 101.28721216877261,
+            "count": 8155
+        },
+        "vus_max": {
+            "value": 20,
+            "min": 20,
+            "max": 20
+        },
+        "http_req_duration{name:POST /rentals/{id}/return}": {
+            "max": 21.7453,
+            "avg": 4.23356155261222,
+            "min": 2.4542,
+            "med": 4.040800000000001,
+            "p(90)": 5.26529,
+            "p(95)": 5.7500800000000005,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_duration": {
+            "med": 4.0558,
+            "p(90)": 6.812000000000001,
+            "p(95)": 7.523329999999999,
+            "max": 46.4392,
+            "avg": 4.303238859595362,
+            "min": 0.5057,
+            "thresholds": {
+                "p(95)<500": false,
+                "avg<200": false
+            }
+        },
+        "http_req_duration{name:POST /rentals}": {
+            "med": 6.15025,
+            "p(90)": 7.841970000000001,
+            "p(95)": 8.712405000000006,
+            "max": 46.4392,
+            "avg": 6.5074192420897745,
+            "min": 3.3483,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_waiting": {
+            "min": 0.5053,
+            "med": 3.5592,
+            "p(90)": 6.514460000000001,
+            "p(95)": 7.175919999999993,
+            "max": 46.4392,
+            "avg": 3.911793108522401
+        }
+    },
+    "setup_data": {
+        "equipmentId": 3
+    }
+}

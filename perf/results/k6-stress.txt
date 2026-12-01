@@ -1,0 +1,58 @@
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=216.05ms
+    ✓ 'avg<200' avg=59.1ms
+
+      {name:GET /rentals/{id}}
+      ✓ 'p(95)<300' p(95)=203.8ms
+
+      {name:POST /rentals}
+      ✓ 'p(95)<500' p(95)=226.09ms
+
+      {name:POST /rentals/{id}/return}
+      ✓ 'p(95)<500' p(95)=219.5ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 240786  2652.060007/s
+    checks_succeeded...: 100.00% 240786 out of 240786
+    checks_failed......: 0.00%   0 out of 240786
+
+    ✓ POST /rentals → 201
+    ✓ total = 20000
+    ✓ GET /rentals/{id} → 200
+    ✓ reference збігається
+    ✓ return → 200
+    ✓ status = Returned
+
+    HTTP
+    http_req_duration......................: avg=59.1ms   min=0s       med=25.57ms  p(90)=159.4ms  p(95)=216.05ms max=932.47ms
+      { expected_response:true }...........: avg=59.1ms   min=0s       med=25.57ms  p(90)=159.4ms  p(95)=216.05ms max=932.47ms
+      { name:GET /rentals/{id} }...........: avg=53.57ms  min=0s       med=21.33ms  p(90)=149.36ms p(95)=203.8ms  max=780.86ms
+      { name:POST /rentals }...............: avg=63.94ms  min=2.89ms   med=29.15ms  p(90)=167.29ms p(95)=226.09ms max=932.47ms
+      { name:POST /rentals/{id}/return }...: avg=59.8ms   min=1.46ms   med=26.12ms  p(90)=162.1ms  p(95)=219.5ms  max=834.61ms
+    http_req_failed........................: 0.00%  0 out of 120394
+    http_reqs..............................: 120394 1326.041018/s
+
+    EXECUTION
+    iteration_duration.....................: avg=678.62ms min=507.48ms med=594.71ms p(90)=972.17ms p(95)=1.06s    max=1.85s   
+    iterations.............................: 40131  442.010001/s
+    vus....................................: 599    min=6           max=599
+    vus_max................................: 600    min=600         max=600
+
+    NETWORK
+    data_received..........................: 38 MB  418 kB/s
+    data_sent..............................: 17 MB  182 kB/s
+
+
+
