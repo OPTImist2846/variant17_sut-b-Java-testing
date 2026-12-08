@@ -5,3 +5,13 @@ target/
 # ЛР7: сирі дані навантаження (звіти HTML лишаються в репозиторії)
 perf/results/*.jtl
 perf/results/*.log
+
+# ЛР10: Playwright
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+e2e/security-results/
+e2e/security-report/
+e2e/security-fixed-results/
+e2e/security-fixed-report/

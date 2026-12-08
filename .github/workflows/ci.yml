@@ -1,4 +1,4 @@
-# ЛР9: CI pipeline — build → unit tests → integration / API / regression tests.
+# ЛР9: CI pipeline — build → unit tests → integration / API / regression / E2E tests.
 # Кожен job падає, якщо падає хоч один тест; звіти зберігаються як artifacts навіть при падінні.
 name: CI
 
@@ -134,3 +134,38 @@ jobs:
         with:
           name: api-test-reports
           path: target/surefire-reports/
+
+  e2e-tests:
+    name: UI / E2E tests (Playwright)
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "${{ env.JAVA_VERSION }}", cache: maven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: e2e/package-lock.json }
+      - name: Build application
+        run: mvn $MAVEN_ARGS -DskipTests package
+      - name: Install Playwright and browsers
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium firefox
+      - name: Run UI/E2E suite in Chromium and Firefox (ЛР10)
+        working-directory: e2e
+        run: npx playwright test
+      - name: Publish E2E test report
+        if: always()
+        uses: mikepenz/action-junit-report@v5
+        with:
+          check_name: E2E test report
+          report_paths: e2e/test-results/junit.xml
+      - name: Upload Playwright report, screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/

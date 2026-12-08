@@ -127,3 +127,5 @@ mvn -Pregression test
 Unit tests без БД: `mvn -Punit test`. Навмисно невдалий тест ЛР4 виключено тегом `intentional-failure`;
 увімкнути: `mvn -Pintegration test -Dexcluded.groups=`.
 Профілі `containers`, `api`, `regression`, `smoke` потребують Docker.
+| 10 | UI / E2E (Playwright) | `cd e2e && npm ci && npx playwright install chromium firefox && npm test` | [docs/LAB10-ui-e2e.md](docs/LAB10-ui-e2e.md) |
+| 11 | Security testing | див. документ | [docs/LAB11-security.md](docs/LAB11-security.md) |

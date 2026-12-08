@@ -1,0 +1,18 @@
+{
+  "name": "rental-variant17-e2e",
+  "private": true,
+  "description": "ЛР10: UI/E2E тести SUT C (вебінтерфейс) + SUT B (backend) + PostgreSQL",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:demo-failure": "cross-env E2E_DEMO_FAILURE=1 playwright test --grep @demo-failure",
+    "report": "playwright show-report",
+    "install-browsers": "playwright install chromium firefox"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "cross-env": "7.0.3"
+  }
+}
